@@ -202,4 +202,128 @@ describe("useConfirmAction", () => {
   
     vi.useRealTimers();
   });
+
+  it("resets state and error", async () => {
+    const actionError = new Error("Delete failed");
+  
+    const action = vi.fn().mockRejectedValue(actionError);
+  
+    const { result } = renderHook(() =>
+      useConfirmAction({
+        action,
+      }),
+    );
+  
+    act(() => {
+      void result.current.trigger();
+    });
+  
+    await act(async () => {
+      await result.current.trigger();
+    });
+  
+    expect(result.current.state).toBe("error");
+    expect(result.current.error).toBe(actionError);
+  
+    act(() => {
+      result.current.reset();
+    });
+  
+    expect(result.current.state).toBe("idle");
+    expect(result.current.error).toBe(null);
+  });
+
+  it("does not run action again while pending", async () => {
+    let resolveAction!: () => void;
+  
+    const action = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveAction = resolve;
+        }),
+    );
+  
+    const { result } = renderHook(() =>
+      useConfirmAction({
+        action,
+      }),
+    );
+  
+    // First click → confirming
+    act(() => {
+      void result.current.trigger();
+    });
+  
+    // Second click → pending + starts action
+    act(() => {
+      void result.current.trigger();
+    });
+  
+    expect(result.current.state).toBe("pending");
+    expect(action).toHaveBeenCalledTimes(1);
+  
+    // Hit trigger three more times
+    act(() => {
+      void result.current.trigger();
+      void result.current.trigger();
+      void result.current.trigger();
+    });
+  
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(result.current.state).toBe("pending");
+  
+    await act(async () => {
+      resolveAction();
+    });
+  
+    expect(result.current.state).toBe("idle");
+  });
+
+  it("returns to idle immediately when timeout is 0", () => {
+    vi.useFakeTimers();
+  
+    const { result } = renderHook(() =>
+      useConfirmAction({
+        action: () => {},
+        timeout: 0,
+      }),
+    );
+  
+    act(() => {
+      void result.current.trigger();
+    });
+  
+    expect(result.current.state).toBe("confirming");
+  
+    act(() => {
+      vi.runAllTimers();
+    });
+  
+    expect(result.current.state).toBe("idle");
+  
+    vi.useRealTimers();
+  });
+
+  it("clears confirmation timeout on unmount", () => {
+    vi.useFakeTimers();
+  
+    const { result, unmount } = renderHook(() =>
+      useConfirmAction({
+        action: () => {},
+        timeout: 3000,
+      }),
+    );
+  
+    act(() => {
+      void result.current.trigger();
+    });
+  
+    expect(result.current.state).toBe("confirming");
+  
+    unmount();
+  
+    expect(vi.getTimerCount()).toBe(0);
+  
+    vi.useRealTimers();
+  });
 });

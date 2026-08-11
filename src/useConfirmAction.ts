@@ -44,9 +44,15 @@ export function useConfirmAction({
     }
   };
 
+  const reset = () => {
+    setError(null);
+    setState("idle");
+  };
+
   return {
     state,
     trigger,
     error,
+    reset,
   };
 }
