@@ -37,9 +37,9 @@ export function useConfirmAction({
 
             setError(null);
             setState("idle");
-        }catch {
+        }catch (e){
             setState("error");
-            setError(error);
+            setError(e);
         }
     }
   };
