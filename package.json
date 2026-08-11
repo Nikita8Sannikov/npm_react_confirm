@@ -1,7 +1,7 @@
 {
   "name": "react-confirm-action",
   "version": "0.1.0",
-  "description": "Headless inline confirmation for async React actions.",
+  "description": "Headless inline confirmation for async React actions",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -17,7 +17,23 @@
     "build": "vite build && tsc -p tsconfig.build.json",
     "test": "vitest"
   },
-  "keywords": [],
+  "keywords": [
+    "react",
+    "confirm",
+    "confirmation",
+    "async",
+    "button",
+    "hook",
+    "headless"
+  ],
+  "repository": {
+  "type": "git",
+  "url": "git+https://github.com/Nikita8Sannikov/npm_react_confirm.git"
+    },
+  "bugs": {
+    "url": "https://github.com/Nikita8Sannikov/npm_react_confirm/issues"
+    },
+  "homepage": "https://github.com/Nikita8Sannikov/npm_react_confirm#readme",
   "author": "Nikita Sannikov",
   "license": "MIT",
   "type": "module",
