@@ -5,4 +5,7 @@ import react from '@vitejs/plugin-react'
 export default defineConfig({
   plugins: [react()],
   base: '/npm_react_confirm/',
+  resolve: {
+    dedupe: ['react', 'react-dom'],
+  },
 })
