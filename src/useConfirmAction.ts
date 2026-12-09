@@ -62,7 +62,7 @@ export function useConfirmAction({
       return;
     }
     setError(null);
-    setState("idle");
+    updateState("idle");
   };
 
   return {

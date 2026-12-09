@@ -413,4 +413,24 @@ describe("useConfirmAction", () => {
     expect(action).toHaveBeenCalledTimes(1);
     expect(result.current.state).toBe("error");
   });
+
+  it("allows confirmation again after reset", () => {
+    const { result } = renderHook(() =>
+      useConfirmAction({ action: vi.fn() }),
+    );
+
+    act(() => {
+      void result.current.trigger();
+    });
+
+    act(() => {
+      result.current.reset();
+    });
+
+    act(() => {
+      void result.current.trigger();
+    });
+
+    expect(result.current.state).toBe("confirming");
+  });
 });
