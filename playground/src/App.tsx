@@ -37,6 +37,17 @@ function App() {
       <header>
         <h1>react-confirm-action</h1>
         <p>Inline confirmation for React actions.</p>
+        <nav className="links">
+          <a href="https://github.com/Nikita8Sannikov/npm_react_confirm">
+            GitHub ↗
+          </a>
+
+          <a href="https://www.npmjs.com/package/react-confirm-action">
+            npm ↗
+          </a>
+        </nav>
+
+        <pre>npm install react-confirm-action</pre>
       </header>
 
       <section className="demo-card">
@@ -79,6 +90,11 @@ function App() {
         )}
 
         <p className="success" aria-live="polite">{message}</p>
+
+        <pre>{`const { state, trigger, reset } = useConfirmAction({
+          action: deleteProject,
+          timeout: 3000,
+      });`}</pre>
       </section>
 
       <section className="demo-card">
@@ -100,6 +116,9 @@ function App() {
         <p className="success" aria-live="polite">
           {integrationMessage}
         </p>
+        <pre>{`<ConfirmButton action={disconnect}>
+          Disconnect integration
+          </ConfirmButton>`}</pre>
       </section>
 
       <footer>MIT License · React 18 / 19 · TypeScript</footer>

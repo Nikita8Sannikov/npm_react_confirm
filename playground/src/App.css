@@ -104,3 +104,29 @@ footer {
   color: #71717a;
   font-size: 13px;
 }
+
+.links {
+  display: flex;
+  gap: 16px;
+  margin: 20px 0;
+}
+
+.links a {
+  color: #a1a1aa;
+  text-decoration: none;
+}
+
+.links a:hover {
+  color: #fafafa;
+}
+
+pre {
+  padding: 16px;
+  border: 1px solid #27272a;
+  border-radius: 8px;
+  background: #09090b;
+  color: #d4d4d8;
+  font-size: 13px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
