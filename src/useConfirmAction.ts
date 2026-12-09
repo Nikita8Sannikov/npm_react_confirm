@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import type { ConfirmActionOptions, ConfirmActionState } from "./types";
 
 export function useConfirmAction({
@@ -8,7 +8,12 @@ export function useConfirmAction({
   const [state, setState] = useState<ConfirmActionState>("idle");
   const [error, setError] = useState<unknown>(null);
 
-  const isPendingRef = useRef(false);
+  const stateRef = useRef<ConfirmActionState>("idle");
+
+  const updateState = useCallback((nextState: ConfirmActionState) => {
+    stateRef.current = nextState;
+    setState(nextState);
+  }, []);
 
   useEffect(() => {
     if (state !== "confirming") {
@@ -16,45 +21,44 @@ export function useConfirmAction({
     }
 
     const timer = setTimeout(() => {
-      setState("idle");
+      if (stateRef.current === "confirming") {
+        updateState("idle");
+      }
     }, timeout);
 
     return () => {
       clearTimeout(timer);
     };
-  }, [state, timeout]);
+  }, [state, timeout, updateState]);
 
   const trigger = async () => {
-    if (isPendingRef.current) {
+    if (stateRef.current !== state) {
       return;
     }
 
     if (state === "idle" || state === "error") {
       setError(null);
-      setState("confirming");
+      updateState("confirming");
       return;
     }
 
     if (state === "confirming") {
-      isPendingRef.current = true;
-      setState("pending");
+      updateState("pending");
 
       try {
         await action();
 
         setError(null);
-        setState("idle");
+        updateState("idle");
       } catch (e) {
-        setState("error");
+        updateState("error");
         setError(e);
-      } finally {
-        isPendingRef.current = false;
       }
     }
   };
 
   const reset = () => {
-    if (isPendingRef.current) {
+    if (stateRef.current === "pending") {
       return;
     }
     setError(null);

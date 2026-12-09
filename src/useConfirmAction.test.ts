@@ -386,4 +386,31 @@ describe("useConfirmAction", () => {
 
     expect(result.current.state).toBe("idle");
   });
+
+  it("prevents duplicate execution when action throws synchronously", async () => {
+    const action = vi.fn(() => {
+      throw new Error("Action failed");
+    });
+
+    const { result } = renderHook(() =>
+      useConfirmAction({ action }),
+    );
+
+    act(() => {
+      void result.current.trigger();
+    });
+
+    expect(result.current.state).toBe("confirming");
+
+    // Два вызова подтверждения подряд
+    await act(async () => {
+      await Promise.all([
+        result.current.trigger(),
+        result.current.trigger(),
+      ]);
+    });
+
+    expect(action).toHaveBeenCalledTimes(1);
+    expect(result.current.state).toBe("error");
+  });
 });
