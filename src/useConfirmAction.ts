@@ -54,6 +54,9 @@ export function useConfirmAction({
   };
 
   const reset = () => {
+    if (isPendingRef.current) {
+      return;
+    }
     setError(null);
     setState("idle");
   };

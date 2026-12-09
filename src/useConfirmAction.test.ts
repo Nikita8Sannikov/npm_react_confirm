@@ -349,4 +349,41 @@ describe("useConfirmAction", () => {
 
     expect(action).toHaveBeenCalledTimes(1);
   });
+
+  it("ignores reset while action is pending", async () => {
+    let resolveAction!: () => void;
+
+    const action = vi.fn(
+      () =>
+        new Promise<void>((resolve) => {
+          resolveAction = resolve;
+        }),
+    );
+
+    const { result } = renderHook(() =>
+      useConfirmAction({ action }),
+    );
+
+    act(() => {
+      void result.current.trigger();
+    });
+
+    act(() => {
+      void result.current.trigger();
+    });
+
+    expect(result.current.state).toBe("pending");
+
+    act(() => {
+      result.current.reset();
+    });
+
+    expect(result.current.state).toBe("pending");
+
+    await act(async () => {
+      resolveAction();
+    });
+
+    expect(result.current.state).toBe("idle");
+  });
 });
