@@ -9,6 +9,7 @@ export function ConfirmButton({
   errorText = "Try again",
   timeout = 3000,
   disabled,
+  type="button",
   ...buttonProps
 }: ConfirmButtonProps) {
   const { state, trigger } = useConfirmAction({
@@ -33,6 +34,7 @@ export function ConfirmButton({
   return (
     <button
       {...buttonProps}
+      type={type}
       disabled={disabled || state === "pending"}
       onClick={() => {
         void trigger();
