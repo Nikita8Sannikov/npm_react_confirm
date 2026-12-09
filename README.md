@@ -1,5 +1,10 @@
 # react-confirm-action
 
+[![npm version](https://img.shields.io/npm/v/react-confirm-action)](https://www.npmjs.com/package/react-confirm-action)
+[![npm downloads](https://img.shields.io/npm/dm/react-confirm-action)](https://www.npmjs.com/package/react-confirm-action)
+[![CI](https://github.com/Nikita8Sannikov/npm_react_confirm/actions/workflows/ci.yml/badge.svg)](https://github.com/Nikita8Sannikov/npm_react_confirm/actions/workflows/ci.yml)
+[![License](https://img.shields.io/npm/l/react-confirm-action)](./LICENSE)
+
 Inline confirmation for React actions.
 
 Instead of opening a modal before a destructive action, the button asks the user to click again before the action runs.
@@ -20,6 +25,14 @@ Delete project
 ```
 
 If the second click does not happen before the timeout, the button returns to its initial state.
+
+## Live Demo
+
+[Try react-confirm-action in your browser](https://nikita8sannikov.github.io/npm_react_confirm/)
+
+Explore the headless hook and ready-to-use component,
+including async actions, error handling, confirmation
+timeouts and manual reset.
 
 ## Installation
 
@@ -245,9 +258,10 @@ The package manages:
 
 ## Requirements
 
-- React 18 or newer
-- React DOM 18 or newer
+- React 18 or 19
+- React DOM 18 or 19
 
+Compatibility is tested automatically using GitHub Actions.
 ## License
 
 MIT
