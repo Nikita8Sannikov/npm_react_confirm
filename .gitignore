@@ -8,6 +8,4 @@ dist/
 .env
 .env.*
 
-playground/
-
 *.tgz
