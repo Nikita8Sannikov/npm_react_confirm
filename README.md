@@ -5,6 +5,9 @@
 [![CI](https://github.com/Nikita8Sannikov/npm_react_confirm/actions/workflows/ci.yml/badge.svg)](https://github.com/Nikita8Sannikov/npm_react_confirm/actions/workflows/ci.yml)
 [![License](https://img.shields.io/npm/l/react-confirm-action)](./LICENSE)
 
+[Live Demo](https://nikita8sannikov.github.io/npm_react_confirm/) ·
+[npm Package](https://www.npmjs.com/package/react-confirm-action)
+
 Inline confirmation for React actions.
 
 Instead of opening a modal before a destructive action, the button asks the user to click again before the action runs.
